@@ -1,0 +1,15 @@
+languages:
+  rust:
+    style_guide: "rustfmt"
+    edition: "follow Cargo.toml"
+    linting: "clippy"
+    type_safety: true
+    guidelines:
+      - "Prefer idiomatic ownership and borrowing over unnecessary cloning."
+      - "Use Result and the ? operator for recoverable errors; avoid unwrap and expect in production paths."
+      - "Keep unsafe code minimal and document its safety invariants."
+      - "Write focused unit and integration tests; run cargo test."
+workflows:
+  code_review:
+    enabled: true
+    focus_areas: ["security", "performance"]
