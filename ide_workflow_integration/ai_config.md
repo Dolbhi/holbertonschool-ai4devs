@@ -6,4 +6,4 @@ Setup `.copilot_settings.yaml` with the recommended Rust setup:
 - Result and ? for recoverable errors; avoiding unwrap and expect in production code.
 - Minimal, safety-documented unsafe code.
 - Focused tests run with cargo test.
-- This file uses a project-specific format; I found no repository documentation showing that Copilot automatically loads it.
+- Workflow for code review
