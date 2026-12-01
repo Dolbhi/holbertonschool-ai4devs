@@ -8,6 +8,7 @@
 - (submissions/views.py:137) The broad catch also hides storage failures, invalid configuration, and unexpected bugs as “unsupported format,” then returns a success-shaped redirect to the original. Catch expected image-decoding errors specifically and let operational failures surface.
 
 ### Global feedback
-- Security: The visibility and owner checks are a good boundary for serving stored photos. The main gap is protecting the synchronous image-decoding path against oversized decoded images.
-- Performance: First-time resizing is synchronous and may run more than once for simultaneous cache misses. Combined with the unindexed authorization lookup and repeated storage checks, this can make image-heavy responses expensive.
-- Maintainability: The variant tests cover normal dimensions and access control, but not malformed or high-pixel-count images, concurrent generation, or storage failures. I’d address the resource limit and storage behavior before merging. Recommendation: request changes
+- The visibility and owner checks are a good boundary for serving stored photos.
+- The main gap is protecting the synchronous image-decoding path against oversized decoded images.
+- First-time resizing is synchronous and may run more than once for simultaneous cache misses. Combined with the unindexed authorization lookup and repeated storage checks, this can make image-heavy responses expensive.
+- The variant tests cover normal dimensions and access control, but not malformed or high-pixel-count images, concurrent generation, or storage failures. I’d address the resource limit and storage behavior before merging.
