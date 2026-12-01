@@ -9,4 +9,4 @@ Implements requesting different sized thumbnails. Adds new query parameter `?siz
 - Added Pillow/HEIC support and tests. Full suite: 98 tests passed.
 
 ## Context
-~260 LOC. Related issue: #24.
+~200 LOC. Related issue: #24.
